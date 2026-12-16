@@ -48,11 +48,13 @@ body[data-world=catering] .toggle .knob{transform:translateX(100%);background:#5
 
 /* ---------- marquee ---------- */
 .marquee{background:var(--accent);color:#fff;overflow:hidden;border-bottom:3px solid var(--brown);white-space:nowrap;transition:background-color .4s}
-.marquee .track{display:inline-flex;gap:0;animation:mq 38s linear infinite;padding:9px 0}
+.marquee .track{display:inline-flex;gap:0;animation:mq 38s linear infinite;padding:9px 0;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.marquee .dup-wrap{display:contents;padding:0}
+.marquee .dup-wrap::after{content:none}
 .marquee span{font-family:"Lilita One",sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.04em;padding:0 18px}
 .marquee span::after{content:"★";margin-left:36px;color:var(--mustard)}
 .marquee:hover .track{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;border:3px solid var(--brown);cursor:pointer;box-shadow:0 5px 0 var(--brown);transition:transform .12s var(--ease),box-shadow .12s,background-color .2s;white-space:nowrap;background:#fff;color:var(--brown)}
